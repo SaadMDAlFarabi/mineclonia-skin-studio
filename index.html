@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mineclonia Skin Studio</title>
+<style>
+:root{--blue:#2878e8;--bg:#f4f7fb;--line:#dce4ef;--ink:#182536;--muted:#718096}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.4 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}header{height:62px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px}header strong{font-size:18px}header span{color:var(--muted);font-size:12px}.workspace{max-width:1400px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:570px;display:flex;flex-direction:column}.panelhead{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panelhead h2{font-size:15px;margin:0}.panelhead small{color:var(--muted)}.toolbar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.tool{border:1px solid var(--line);background:white;border-radius:8px;padding:8px 10px;cursor:pointer;color:#344256}.tool.active{background:#eaf2ff;border-color:#8bb6fa;color:#155ec5}.tool:disabled{opacity:.4;cursor:not-allowed}.toolrow{display:flex;gap:6px}.toolbar label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}.toolbar input[type=color]{width:34px;height:30px;border:0;background:none;padding:0;cursor:pointer}.toolbar select{border:1px solid var(--line);border-radius:7px;padding:7px;background:white}.editarea{display:grid;grid-template-columns:58px 1fr;flex:1;min-height:450px}.partnav{border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:12px 7px;gap:10px}.partbtn{width:42px;height:42px;border:1px solid transparent;border-radius:10px;background:white;color:var(--blue);font-size:21px;cursor:pointer}.partbtn.active{background:#eaf2ff;border-color:#a8c9fa}.view{position:relative;min-height:430px;background:linear-gradient(45deg,#f7f9fc 25%,transparent 25%),linear-gradient(-45deg,#f7f9fc 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#f7f9fc 75%),linear-gradient(-45deg,transparent 75%,#f7f9fc 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0;touch-action:none}.view canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.viewhint{position:absolute;bottom:12px;left:12px;color:#8190a3;background:#ffffffd9;padding:6px 9px;border-radius:7px;font-size:11px;pointer-events:none}.zoom{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:5px;background:#ffffffdf;padding:6px;border-radius:8px}.zoom button{border:0;background:#eef3fa;border-radius:5px;width:26px;height:25px;cursor:pointer}.zoom span{font-size:11px;color:#617084;min-width:35px;text-align:center}.previewview{flex:1;min-height:450px;position:relative;background:radial-gradient(circle at 50% 38%,#f8fbff,#eaf0f7)}.previewview canvas{width:100%;height:100%;position:absolute;inset:0}.footer{max-width:1400px;margin:0 auto 26px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.note{color:var(--muted);font-size:12px}.export{background:var(--blue);color:white;border:0;border-radius:10px;padding:13px 28px;font-weight:650;font-size:14px;cursor:pointer;box-shadow:0 4px 12px #2878e833}.export:hover{background:#1768d8}.status{font-size:12px;color:#52708f}.help{max-width:1400px;margin:-12px auto 24px;padding:0 18px;color:#78879a;font-size:11px}@media(max-width:850px){.workspace{grid-template-columns:1fr}.panel{min-height:500px}.editarea{min-height:390px}.view{min-height:390px}.previewview{min-height:420px}.footer{align-items:flex-start;flex-direction:column}.export{width:100%}}
+</style>
+</head>
+<body>
+<header><strong>◈ Mineclonia Skin Studio</strong><span>64 × 32 classic skin editor</span></header>
+<main class="workspace">
+<section class="panel"><div class="panelhead"><h2>✎ Editing</h2><small id="partLabel">Head</small></div>
+<div class="toolbar"><div class="toolrow"><button class="tool active" id="pencil" title="Pencil">✎ Pencil</button><button class="tool" id="eraser" title="Eraser">▱ Eraser</button></div><div class="toolrow"><button class="tool" id="undo" title="Undo" disabled>↶ Undo</button><button class="tool" id="redo" title="Redo" disabled>↷ Redo</button></div><label>Colour <input type="color" id="color" value="#2878e8"></label><label>Size <select id="brush"><option value="1">Small</option><option value="2" selected>Medium</option><option value="4">Large</option></select></label><label>Zoom <input type="range" id="editZoom" min="65" max="180" value="100"></label></div>
+<div class="editarea"><nav class="partnav"><button class="partbtn active" data-part="head" title="Head">▣</button><button class="partbtn" data-part="body" title="Body">▤</button><button class="partbtn" data-part="arms" title="Arms">♧</button><button class="partbtn" data-part="legs" title="Legs">▥</button></nav>
+<div class="view" id="editView"><div class="zoom"><button id="editMinus">−</button><span id="editZoomText">100%</span><button id="editPlus">+</button></div><div class="viewhint">Drag to rotate · Click a face to paint</div></div></div></section>
+<section class="panel"><div class="panelhead"><h2>◉ 3D Preview</h2><small>Full character</small></div><div class="previewview" id="previewView"><div class="viewhint">Drag to rotate · Scroll to zoom</div></div></section>
+</main>
+<div class="footer"><div><div class="status" id="status">Ready to create your skin.</div><div class="note">Unpainted areas stay transparent. Eraser removes paint. Export is a 64 × 32 PNG with transparency. Your unfinished project auto-saves in this browser.</div></div><button class="export" id="export">↓ Export PNG</button></div>
+<div class="help">Tip: select a body-part icon, rotate the model to reach every face, then paint. The preview updates as you work.</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(()=>{
+const W=64,H=32,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.clearRect(0,0,W,H);
+const parts={head:{label:'Head',box:[8,8,8],uv:[0,0],pos:[0,18,0]},body:{label:'Body',box:[8,12,4],uv:[16,16],pos:[0,8,0]},arms:{label:'Arms',box:[4,12,4],uv:[40,16],pos:[-6,8,0]},legs:{label:'Legs',box:[4,12,4],uv:[0,16],pos:[-2,-3,0]}};
+let selected='head',tool='pencil',zoom=1,painting=false,dragging=false,lastX=0,lastY=0,activePointer=null;
+const undoStack=[],redoStack=[],MAX_HISTORY=100;
+const undoButton=document.getElementById('undo'),redoButton=document.getElementById('redo');
+function updateHistoryButtons(){undoButton.disabled=undoStack.length===0;redoButton.disabled=redoStack.length===0}
+function saveHistory(before){undoStack.push(before);if(undoStack.length>MAX_HISTORY)undoStack.shift();redoStack.length=0;updateHistoryButtons()}
+function restoreImage(data){ctx.putImageData(data,0,0);texture.needsUpdate=true}
+function undo(){if(!undoStack.length)return;redoStack.push(ctx.getImageData(0,0,W,H));restoreImage(undoStack.pop());status.textContent='Undo: last paint action reversed.';updateHistoryButtons();scheduleAutoSave()}
+function redo(){if(!redoStack.length)return;undoStack.push(ctx.getImageData(0,0,W,H));restoreImage(redoStack.pop());status.textContent='Redo: paint action restored.';updateHistoryButtons();scheduleAutoSave()}
+undoButton.addEventListener('click',undo);redoButton.addEventListener('click',redo);
+const color=document.getElementById('color'),brush=document.getElementById('brush'),status=document.getElementById('status');
+const texture=new THREE.CanvasTexture(canvas);texture.magFilter=THREE.NearestFilter;texture.minFilter=THREE.NearestFilter;texture.colorSpace=THREE.SRGBColorSpace;
+
+// Auto-save the unfinished project locally in this browser.
+const AUTOSAVE_KEY='minecloniaSkinStudio_autosave_v1';
+let autoSaveTimer=null;
+function encodePixels(imageData){
+ return btoa(String.fromCharCode(...new Uint8Array(imageData.data.buffer)));
+}
+function decodePixels(encoded){
+ const binary=atob(encoded),bytes=new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+ return new ImageData(new Uint8ClampedArray(bytes),W,H);
+}
+function scheduleAutoSave(){
+ clearTimeout(autoSaveTimer);
+ autoSaveTimer=setTimeout(saveProject,250);
+}
+function saveProject(){
+ try{
+  const project={
+   version:1,
+   pixels:encodePixels(ctx.getImageData(0,0,W,H)),
+   selected,tool,zoom,color:color.value,brush:brush.value,
+   undo:undoStack.map(encodePixels),
+   redo:redoStack.map(encodePixels)
+  };
+  localStorage.setItem(AUTOSAVE_KEY,JSON.stringify(project));
+  status.textContent='Auto-saved on this browser · '+new Date().toLocaleTimeString();
+ }catch(error){
+  status.textContent='Auto-save unavailable: browser storage may be full or disabled.';
+ }
+}
+function restoreProject(){
+ try{
+  const raw=localStorage.getItem(AUTOSAVE_KEY);
+  if(!raw)return false;
+  const project=JSON.parse(raw);
+  if(!project||project.version!==1||typeof project.pixels!=='string')return false;
+  ctx.putImageData(decodePixels(project.pixels),0,0);
+  if(parts[project.selected])selected=project.selected;
+  if(project.tool==='pencil'||project.tool==='eraser')tool=project.tool;
+  if(Number.isFinite(project.zoom))zoom=Math.max(.65,Math.min(1.8,project.zoom));
+  if(typeof project.color==='string'&&/^#[0-9a-f]{6}$/i.test(project.color))color.value=project.color;
+  if(['1','2','4'].includes(String(project.brush)))brush.value=String(project.brush);
+  undoStack.length=0;redoStack.length=0;
+  if(Array.isArray(project.undo))project.undo.slice(-MAX_HISTORY).forEach(item=>{try{undoStack.push(decodePixels(item))}catch(e){}});
+  if(Array.isArray(project.redo))project.redo.slice(-MAX_HISTORY).forEach(item=>{try{redoStack.push(decodePixels(item))}catch(e){}});
+  document.getElementById('partLabel').textContent=parts[selected].label;
+  document.querySelectorAll('.partbtn').forEach(b=>b.classList.toggle('active',b.dataset.part===selected));
+  setTool(tool);
+  document.getElementById('editZoom').value=Math.round(zoom*100);
+  document.getElementById('editZoomText').textContent=Math.round(zoom*100)+'%';
+  edit.camera.zoom=zoom;edit.camera.updateProjectionMatrix();
+  updateHistoryButtons();
+  status.textContent='Previous project restored · continue where you left off.';
+  return true;
+ }catch(error){
+  status.textContent='Could not restore the previous project. Starting a new skin.';
+  return false;
+ }
+}
+window.addEventListener('pagehide',saveProject);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveProject();});
+function faceRects([w,h,d],[u,v]){return [
+{x:u,y:v+d,w:d,h:h}, // +x
+{x:u+d+w,y:v+d,w:d,h:h}, // -x
+{x:u+d,y:v,w:w,h:d}, // +y
+{x:u+d+w,y:v,w:w,h:d}, // -y
+{x:u+d,y:v+d,w:w,h:h}, // +z front
+{x:u+2*d+w,y:v+d,w:w,h:h} // -z back
+]}
+function boxMesh(part, pos, scale=1){const [w,h,d]=part.box;const geo=new THREE.BoxGeometry(w,h,d);const uv=geo.attributes.uv;const rects=faceRects(part.box,part.uv);for(let f=0;f<6;f++){let start=f*4;let r=rects[f];for(let j=0;j<4;j++){let i=start+j;let a=uv.getX(i),b=uv.getY(i);
+// Mineclonia displays the two X-side faces with the opposite horizontal orientation.
+// Flip their UV direction here so the editor preview, painting coordinates and exported skin agree.
+if(f===0||f===1)a=1-a;
+let px=r.x+a*r.w,py=r.y+(1-b)*r.h;uv.setXY(i,px/W,1-py/H)}}geo.attributes.uv.needsUpdate=true;const mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false}));mesh.position.set(...pos);mesh.scale.setScalar(scale);mesh.userData.part=part;return mesh}
+function makeScene(el,background){const scene=new THREE.Scene();scene.background=new THREE.Color(background);const camera=new THREE.PerspectiveCamera(38,1,.1,1000);camera.position.set(23,20,32);const renderer=new THREE.WebGLRenderer({antialias:false,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(renderer.domElement);const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.08;controls.target.set(0,10,0);const resize=()=>{const r=el.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(el);resize();return {scene,camera,renderer,controls}}
+const edit=makeScene(document.getElementById('editView'),'#f7f9fc');const preview=makeScene(document.getElementById('previewView'),'#edf3fa');
+function addLights(scene){scene.add(new THREE.HemisphereLight(0xffffff,0x8999ad,2));const l=new THREE.DirectionalLight(0xffffff,2);l.position.set(20,30,30);scene.add(l)}addLights(edit.scene);addLights(preview.scene);
+let editMesh,editFaceLabels,previewMeshes=[];
+function makeFaceLabels(part){
+ const [w,h,d]=part.box, group=new THREE.Group();
+ const faces=[
+  {name:'RIGHT',pos:[w/2+.025,0,0],rot:[0,Math.PI/2,0],size:[d,h]},
+  {name:'LEFT',pos:[-w/2-.025,0,0],rot:[0,-Math.PI/2,0],size:[d,h]},
+  {name:'UP',pos:[0,h/2+.025,0],rot:[-Math.PI/2,0,0],size:[w,d]},
+  {name:'DOWN',pos:[0,-h/2-.025,0],rot:[Math.PI/2,0,0],size:[w,d]},
+  {name:'FRONT',pos:[0,0,d/2+.025],rot:[0,0,0],size:[w,h]},
+  {name:'BACK',pos:[0,0,-d/2-.025],rot:[0,Math.PI,0],size:[w,h]}
+ ];
+ faces.forEach(f=>{
+  const c=document.createElement('canvas');c.width=256;c.height=96;const g=c.getContext('2d');
+  g.clearRect(0,0,c.width,c.height);g.fillStyle='rgba(20,35,55,.72)';g.textAlign='center';g.textBaseline='middle';
+  g.font='bold 48px Arial';g.fillText(f.name,128,48);
+  const tex=new THREE.CanvasTexture(c);tex.minFilter=THREE.LinearFilter;tex.magFilter=THREE.LinearFilter;
+  const mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthTest:true,side:THREE.DoubleSide});
+  const plane=new THREE.Mesh(new THREE.PlaneGeometry(f.size[0]*.72,f.size[1]*.24),mat);
+  plane.position.set(...f.pos);plane.rotation.set(...f.rot);group.add(plane);
+ });
+ return group;
+}
+function clearEdit(){if(editMesh){edit.scene.remove(editMesh);editMesh.geometry.dispose();editMesh.material.dispose()}if(editFaceLabels){edit.scene.remove(editFaceLabels);editFaceLabels.traverse(o=>{if(o.material){o.material.map?.dispose();o.material.dispose()}if(o.geometry)o.geometry.dispose()})}const p=parts[selected];editMesh=boxMesh(p,[0,0,0],1.35);edit.scene.add(editMesh);editFaceLabels=makeFaceLabels(p);editFaceLabels.scale.setScalar(1.35);edit.scene.add(editFaceLabels);edit.controls.target.set(0,0,0);edit.camera.position.set(18,14,22);edit.controls.update()}
+function buildPreview(){previewMeshes.forEach(m=>{preview.scene.remove(m);m.geometry.dispose();m.material.dispose()});previewMeshes=[];const add=(p,pos)=>{let m=boxMesh(p,pos);preview.scene.add(m);previewMeshes.push(m)};add(parts.head,[0,19,0]);add(parts.body,[0,9,0]);add(parts.arms,[-6,9,0]);add(parts.arms,[6,9,0]);add(parts.legs,[-2,-3,0]);add(parts.legs,[2,-3,0]);texture.needsUpdate=true}
+function refresh(){texture.needsUpdate=true;status.textContent='Editing '+parts[selected].label.toLowerCase()+'.'}
+function choosePart(name){selected=name;document.querySelectorAll('.partbtn').forEach(b=>b.classList.toggle('active',b.dataset.part===name));document.getElementById('partLabel').textContent=parts[name].label;clearEdit();scheduleAutoSave();}
+document.querySelectorAll('.partbtn').forEach(b=>b.addEventListener('click',()=>choosePart(b.dataset.part)));
+function setTool(t){tool=t;document.getElementById('pencil').classList.toggle('active',t==='pencil');document.getElementById('eraser').classList.toggle('active',t==='eraser');scheduleAutoSave()}
+document.getElementById('pencil').onclick=()=>setTool('pencil');document.getElementById('eraser').onclick=()=>setTool('eraser');
+function paintAt(hit){
+ if(!hit.uv||!hit.face)return;
+ // One material is used for the cube, so materialIndex is always 0.
+ // Determine the actual cube face from the raycast face normal.
+ const n=hit.face.normal;
+ let faceIndex;
+ if(Math.abs(n.x)>=Math.abs(n.y)&&Math.abs(n.x)>=Math.abs(n.z)) faceIndex=n.x>0?0:1;
+ else if(Math.abs(n.y)>=Math.abs(n.x)&&Math.abs(n.y)>=Math.abs(n.z)) faceIndex=n.y>0?2:3;
+ else faceIndex=n.z>0?4:5;
+ const rect=faceRects(parts[selected].box,parts[selected].uv)[faceIndex];
+ if(!rect)return;
+ const x=Math.max(rect.x,Math.min(rect.x+rect.w-1,Math.floor(hit.uv.x*W)));
+ const y=Math.max(rect.y,Math.min(rect.y+rect.h-1,Math.floor((1-hit.uv.y)*H)));
+ const before=ctx.getImageData(0,0,W,H);
+ const s=Number(brush.value),half=Math.floor(s/2);
+ const left=Math.max(rect.x,Math.min(rect.x+rect.w-s,x-half));
+ const top=Math.max(rect.y,Math.min(rect.y+rect.h-s,y-half));
+ if(tool==='eraser'){
+  ctx.clearRect(left,top,Math.min(s,rect.w),Math.min(s,rect.h));
+ }else{
+  ctx.fillStyle=color.value;
+  ctx.fillRect(left,top,Math.min(s,rect.w),Math.min(s,rect.h));
+ }
+ saveHistory(before);
+ texture.needsUpdate=true;
+}
+const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();function doPaint(ev){const rect=edit.renderer.domElement.getBoundingClientRect();pointer.x=((ev.clientX-rect.left)/rect.width)*2-1;pointer.y=-((ev.clientY-rect.top)/rect.height)*2+1;ray.setFromCamera(pointer,edit.camera);const hits=ray.intersectObject(editMesh);if(hits.length)paintAt(hits[0])}
+const dom=edit.renderer.domElement;dom.addEventListener('pointerdown',e=>{activePointer=e.pointerId;lastX=e.clientX;lastY=e.clientY;dragging=false;dom.setPointerCapture(e.pointerId)});dom.addEventListener('pointermove',e=>{if(activePointer!==e.pointerId)return;if(Math.hypot(e.clientX-lastX,e.clientY-lastY)>3)dragging=true;lastX=e.clientX;lastY=e.clientY});dom.addEventListener('pointerup',e=>{if(activePointer!==e.pointerId)return;if(!dragging)doPaint(e);activePointer=null});
+function setZoom(v){zoom=v;document.getElementById('editZoom').value=Math.round(v*100);document.getElementById('editZoomText').textContent=Math.round(v*100)+'%';edit.camera.zoom=v;edit.camera.updateProjectionMatrix();scheduleAutoSave()}document.getElementById('editZoom').oninput=e=>setZoom(Number(e.target.value)/100);document.getElementById('editPlus').onclick=()=>setZoom(Math.min(1.8,zoom+.1));document.getElementById('editMinus').onclick=()=>setZoom(Math.max(.65,zoom-.1));color.addEventListener('change',scheduleAutoSave);brush.addEventListener('change',scheduleAutoSave);
+function animate(){requestAnimationFrame(animate);edit.controls.update();preview.controls.update();edit.renderer.render(edit.scene,edit.camera);preview.renderer.render(preview.scene,preview.camera)}
+function exportPNG(){const out=document.createElement('canvas');out.width=64;out.height=32;const o=out.getContext('2d');o.clearRect(0,0,64,32);o.drawImage(canvas,0,0);const a=document.createElement('a');a.download='mineclonia_skin.png';a.href=out.toDataURL('image/png');a.click();status.textContent='Exported mineclonia_skin.png · 64 × 32 transparent PNG';}
+document.getElementById('export').onclick=exportPNG;
+const hadSavedProject=restoreProject();clearEdit();buildPreview();updateHistoryButtons();if(!hadSavedProject)status.textContent='Ready to create your skin. Auto-save is on.';animate();
+})();
+</script>
+</body></html>
